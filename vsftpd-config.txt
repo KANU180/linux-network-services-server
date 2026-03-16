@@ -1,0 +1,46 @@
+FTP Server Configuration (vsftpd)
+
+Operating System:
+CentOS 9
+
+Installation:
+sudo dnf install vsftpd -y
+
+Main Configuration File:
+/etc/vsftpd/vsftpd.conf
+
+Example vsftpd Configuration
+
+listen=YES
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+local_umask=022
+
+dirmessage_enable=YES
+xferlog_enable=YES
+connect_from_port_20=YES
+
+chroot_local_user=YES
+allow_writeable_chroot=YES
+
+pasv_enable=YES
+pasv_min_port=30000
+pasv_max_port=30100
+
+Service Management
+
+Start FTP Server:
+sudo systemctl start vsftpd
+
+Enable FTP at Boot:
+sudo systemctl enable vsftpd
+
+Check Status:
+sudo systemctl status vsftpd
+
+Testing FTP
+
+ftp localhost
+put test.txt
+get test.txt
