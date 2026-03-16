@@ -1,0 +1,39 @@
+DNS Server Configuration (BIND)
+
+OS: CentOS 9
+
+Installation:
+sudo dnf install bind bind-utils -y
+
+Main configuration file:
+/etc/named.conf
+
+Zone configuration:
+/etc/named.rfc1912.zones
+
+Zone file:
+/var/named/example.local.db
+
+
+Example Zone Configuration
+
+zone "example.local" IN {
+    type master;
+    file "example.local.db";
+    allow-update { none; };
+};
+
+
+Example Zone File
+
+$TTL 86400
+@   IN  SOA ns1.example.local. root.example.local. (
+        2026031601 ; Serial
+        3600       ; Refresh
+        1800       ; Retry
+        604800     ; Expire
+        86400 )    ; Minimum TTL
+
+@       IN  NS      ns1.example.local.
+ns1     IN  A       192.168.198.148
+server1 IN  A       192.168.198.148
